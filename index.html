@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Generator — Powered by Gemini</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <span>AI Resume Generator</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Build a Stunning Resume <span class="gradient-text">with AI</span></h1>
+    <p>Enter your details and let Google Gemini craft a professional, tailored resume in seconds. Choose a template, preview it live, and download as PDF.</p>
+  </section>
+
+  <!-- API Key Section -->
+  <section class="api-key-section">
+    <div class="api-key-card">
+      <div class="api-key-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+        <h3>Gemini API Key</h3>
+      </div>
+      <p class="api-key-desc">Your key stays in your browser (localStorage). It's never sent to any server except Google's API. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a free key here</a>.</p>
+      <div class="api-key-input-wrap">
+        <input type="password" id="apiKeyInput" placeholder="Paste your Gemini API key..." autocomplete="off">
+        <button class="btn btn-sm" id="toggleKeyVisibility" aria-label="Show/hide key">
+          <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm" id="saveApiKey">Save Key</button>
+      </div>
+      <p class="api-key-status" id="apiKeyStatus"></p>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <main class="app-container">
+    <!-- Left: Form -->
+    <div class="form-panel">
+      <div class="form-steps">
+        <div class="step-indicators">
+          <button class="step-indicator active" data-step="1">1<span>Personal</span></button>
+          <button class="step-indicator" data-step="2">2<span>Experience</span></button>
+          <button class="step-indicator" data-step="3">3<span>Education</span></button>
+          <button class="step-indicator" data-step="4">4<span>Skills</span></button>
+          <button class="step-indicator" data-step="5">5<span>Target Job</span></button>
+        </div>
+
+        <!-- Step 1: Personal Info -->
+        <div class="form-step active" data-step="1">
+          <h2>Personal Information</h2>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="San Francisco, CA">
+          </div>
+          <div class="form-group">
+            <label for="linkedin">LinkedIn URL <span class="optional">(optional)</span></label>
+            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/johndoe">
+          </div>
+          <div class="form-group">
+            <label for="portfolio">Portfolio / GitHub <span class="optional">(optional)</span></label>
+            <input type="url" id="portfolio" placeholder="https://github.com/johndoe">
+          </div>
+          <div class="form-nav">
+            <div></div>
+            <button class="btn btn-primary" data-next="2">Next Step</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Experience -->
+        <div class="form-step" data-step="2">
+          <h2>Work Experience</h2>
+          <div id="experienceContainer">
+            <div class="experience-entry" data-index="0">
+              <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" class="exp-title" placeholder="Software Engineer">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Company</label>
+                  <input type="text" class="exp-company" placeholder="Google">
+                </div>
+                <div class="form-group">
+                  <label>Duration</label>
+                  <input type="text" class="exp-duration" placeholder="Jan 2022 – Present">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <textarea class="exp-description" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-add" id="addExperience">+ Add Experience</button>
+          <div class="form-nav">
+            <button class="btn btn-ghost" data-prev="1">Back</button>
+            <button class="btn btn-primary" data-next="3">Next Step</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Education -->
+        <div class="form-step" data-step="3">
+          <h2>Education</h2>
+          <div id="educationContainer">
+            <div class="education-entry" data-index="0">
+              <div class="form-group">
+                <label>Degree</label>
+                <input type="text" class="edu-degree" placeholder="B.S. Computer Science">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Institution</label>
+                  <input type="text" class="edu-institution" placeholder="MIT">
+                </div>
+                <div class="form-group">
+                  <label>Year</label>
+                  <input type="text" class="edu-year" placeholder="2018 – 2022">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Details <span class="optional">(optional)</span></label>
+                <textarea class="edu-details" rows="2" placeholder="GPA, honors, relevant coursework..."></textarea>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-add" id="addEducation">+ Add Education</button>
+          <div class="form-nav">
+            <button class="btn btn-ghost" data-prev="2">Back</button>
+            <button class="btn btn-primary" data-next="4">Next Step</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Skills -->
+        <div class="form-step" data-step="4">
+          <h2>Skills</h2>
+          <div class="form-group">
+            <label for="technicalSkills">Technical Skills</label>
+            <textarea id="technicalSkills" rows="3" placeholder="Python, JavaScript, React, Node.js, SQL, AWS, Docker..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="softSkills">Soft Skills <span class="optional">(optional)</span></label>
+            <textarea id="softSkills" rows="2" placeholder="Leadership, Communication, Problem-solving..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="certifications">Certifications <span class="optional">(optional)</span></label>
+            <textarea id="certifications" rows="2" placeholder="AWS Solutions Architect, Google Cloud Professional..."></textarea>
+          </div>
+          <div class="form-nav">
+            <button class="btn btn-ghost" data-prev="3">Back</button>
+            <button class="btn btn-primary" data-next="5">Next Step</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Target Job -->
+        <div class="form-step" data-step="5">
+          <h2>Target Job Description</h2>
+          <p class="step-desc">Paste the job description you're applying to. The AI will tailor your resume to match.</p>
+          <div class="form-group">
+            <label for="jobDescription">Job Description</label>
+            <textarea id="jobDescription" rows="8" placeholder="Paste the full job description here..."></textarea>
+          </div>
+          <div class="form-nav">
+            <button class="btn btn-ghost" data-prev="4">Back</button>
+            <button class="btn btn-primary btn-generate" id="generateBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              Generate Resume
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Preview -->
+    <div class="preview-panel">
+      <div class="preview-toolbar">
+        <h3>Live Preview</h3>
+        <div class="preview-actions">
+          <select id="templateSelect" class="template-select">
+            <option value="modern">Modern</option>
+            <option value="classic">Classic</option>
+            <option value="minimal">Minimal</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="downloadPdf" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download PDF
+          </button>
+        </div>
+      </div>
+      <div class="preview-container" id="previewContainer">
+        <div class="resume-preview" id="resumePreview">
+          <div class="preview-placeholder">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <p>Your resume will appear here</p>
+            <span>Fill in your details and click "Generate Resume"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p>AI is crafting your resume...</p>
+      <span>This usually takes 5–10 seconds</span>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with Gemini AI &bull; Your API key never leaves your browser</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
